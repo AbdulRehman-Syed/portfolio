@@ -13,26 +13,26 @@
     <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
 </head>
 <body>
-    <div id="particles-js"></div>
+    <div id="particles-js" aria-hidden="true"></div>
 
-    <header class="glass">
+    <header class="glass" role="banner">
         <div class="container">
-            <nav>
-                <a href="#" class="logo">
-                    <div class="logo-icon">
+            <nav role="navigation" aria-label="Main navigation">
+                <a href="#hero" class="logo" aria-label="Home">
+                    <div class="logo-icon" aria-hidden="true">
                         <i class="fas fa-code"></i>
                     </div>
                     Abdulrehman
                 </a>
-                <ul class="nav-links">
-                    <li><a href="#hero">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li>
-                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                            <i class="fas fa-moon"></i>
+                <ul class="nav-links" role="menubar">
+                    <li role="none"><a role="menuitem" href="#hero">Home</a></li>
+                    <li role="none"><a role="menuitem" href="#about">About</a></li>
+                    <li role="none"><a role="menuitem" href="#skills">Skills</a></li>
+                    <li role="none"><a role="menuitem" href="#projects">Projects</a></li>
+                    <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
+                    <li role="none">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+                            <i class="fas fa-moon" aria-hidden="true"></i>
                         </button>
                     </li>
                 </ul>
@@ -53,11 +53,11 @@
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="floating-shape shape-1"></div>
-                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-1" aria-hidden="true"></div>
+                    <div class="floating-shape shape-2" aria-hidden="true"></div>
                     <div class="hero-image glass card-3d">
                         <div class="hero-image-placeholder">
-                            <i class="fas fa-laptop-code"></i>
+                            <i class="fas fa-laptop-code" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
                 <div class="about-image animate">
-                    <div class="about-icon-container">
+                    <div class="about-icon-container" aria-hidden="true">
                         <i class="fas fa-laptop-code"></i>
                     </div>
                 </div>
@@ -160,6 +160,16 @@
             <div class="timeline">
                 <div class="timeline-item animate">
                     <div class="timeline-content card card-3d">
+                        <div class="timeline-date">2025 — Present</div>
+                        <h3 class="timeline-title">Business Developer — BOLEMO Agency</h3>
+                        <div class="timeline-company">Commission-based role — Outreach, Lead Management</div>
+                        <p class="timeline-description">Responsible for identifying and contacting small-to-medium business (Class B) clients for branding, design and marketing services. I manage lead pipelines in Google Sheets, send outreach messages, follow up with replies, and report weekly to the CEO. Worked on client messaging and pre-sale qualification.</p>
+                        <p class="timeline-description">Agency links: <a href="https://www.bolemoagency.com" target="_blank" rel="noopener noreferrer">bolemoagency.com</a> · <a href="https://www.behance.net/bolemoagency" target="_blank" rel="noopener noreferrer">Behance</a></p>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate">
+                    <div class="timeline-content card card-3d">
                         <div class="timeline-date">2024</div>
                         <h3 class="timeline-title">Task Management App</h3>
                         <div class="timeline-company">Key Technologies: JavaScript, LocalStorage</div>
@@ -195,7 +205,7 @@
             <div class="projects-grid">
                 <div class="project-card card card-3d animate">
                     <div class="project-image">
-                        <img src="./images/project-thumbnails/LiveWeather App.png" alt="Screenshot of the Weather App">
+                        <img src="./images/project-thumbnails/LiveWeather App.png" alt="Screenshot of the Weather App" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Weather App</h3>
@@ -212,7 +222,7 @@
                 </div>
                 <div class="project-card card card-3d animate">
                     <div class="project-image">
-                        <img src="./images/project-thumbnails/Task Manager.png" alt="Screenshot of the Task Manager App">
+                        <img src="./images/project-thumbnails/Task Manager.png" alt="Screenshot of the Task Manager App" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Task Management App</h3>
@@ -228,7 +238,7 @@
                 </div>
                 <div class="project-card card card-3d animate">
                     <div class="project-image">
-                        <img src="./images/project-thumbnails/Finai.png" alt="Screenshot of the Financial AI Dashboard">
+                        <img src="./images/project-thumbnails/Finai.png" alt="Screenshot of the Financial AI Dashboard" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Financial AI Dashboard</h3>
@@ -262,7 +272,7 @@
                         </div>
                         <div class="contact-text">
                             <h4>Email</h4>
-                            <p>Abdulrehman062000@gmail.com</p>
+                            <p><a href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com</a></p>
                         </div>
                     </div>
                     <div class="contact-detail animate">
@@ -271,7 +281,7 @@
                         </div>
                         <div class="contact-text">
                             <h4>Location</h4>
-                            <p>Saudi Arabia</p>
+                            <p>Saudi Arabia (Remote-ready)</p>
                         </div>
                     </div>
                     <div class="contact-detail animate">
@@ -280,12 +290,12 @@
                         </div>
                         <div class="contact-text">
                             <h4>Phone</h4>
-                            <p>+966 53 798 5295</p>
+                            <p><a href="tel:+966537985295">+966 53 798 5295</a></p>
                         </div>
                     </div>
                 </div>
                 <div class="contact-form card">
-                    <form id="contactForm" action = "https://formspree.io/f/xgvlajyr" method="POST">
+                    <form id="contactForm" action="https://formspree.io/f/xgvlajyr" method="POST">
                         <div class="form-group animate">
                             <input type="text" id="name" name="name" placeholder="Your Name" required>
                         </div>
@@ -307,9 +317,11 @@
     <footer>
         <div class="container">
             <div class="social-links">
-                <a href="https://github.com/AbdulRehman-Syed" class="social-link card" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a" class="social-link card" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://x.com/abdulrehma55998" class="social-link card" aria-label="Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://github.com/AbdulRehman-Syed" class="social-link card" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a" class="social-link card" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://x.com/abdulrehma55998" class="social-link card" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.bolemoagency.com" class="social-link card" aria-label="BOLEMO Agency" target="_blank" rel="noopener noreferrer" title="BOLEMO Agency"><i class="fa-solid fa-briefcase"></i></a>
+                <a href="https://www.behance.net/bolemoagency" class="social-link card" aria-label="BOLEMO Behance" target="_blank" rel="noopener noreferrer" title="BOLEMO Behance"><i class="fa-brands fa-behance"></i></a>
             </div>
             <div class="copyright">
                 <p>&copy; <span id="currentYear">2025</span> Abdulrehman. All rights reserved.</p>
