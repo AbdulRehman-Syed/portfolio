@@ -8,13 +8,13 @@ const riyadh=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',ti
 function tick(){clock.textContent=riyadh.format(new Date())+' UTC+3'}
 tick();setInterval(tick,30000);
 
-const input=$('form input');
+const input=$('#demo-apex input');
 const ranking=$('#ranking');
 const prompts=['Can I park nearby?','What does cleaning cost?','When are you open?','Tell me a joke'];
 function match(){
   const prediction=classify(input.value);
   const found=prediction.intent!=='unknown';
-  $('output').textContent=found?'Matched → '+prediction.intent:'No clear match';
+  $('#demo-apex output').textContent=found?'Matched → '+prediction.intent:'No clear match';
   $('.model').classList.toggle('accepted',found);
   $('.model').classList.remove('routing-now');
   void ranking.offsetWidth;
@@ -30,10 +30,10 @@ function match(){
     track.append(bar);row.append(name,track,score.toFixed(2));
     return row;
   }));
-  all('.examples button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(input.value===prompts[i])));
+  all('#demo-apex .examples button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(input.value===prompts[i])));
 }
-$('form').onsubmit=e=>{e.preventDefault();match()};
-all('.examples button').forEach((btn,i)=>btn.onclick=()=>{input.value=prompts[i];match()});
+$('#demo-apex form').onsubmit=e=>{e.preventDefault();match()};
+all('#demo-apex .examples button').forEach((btn,i)=>btn.onclick=()=>{input.value=prompts[i];match()});
 match();
 $('#copy').onclick=async event=>{
   const btn=event.target;
@@ -113,7 +113,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.i
 if(window.Motion&&'IntersectionObserver' in window){
   const {animate,inView,stagger}=window.Motion;
   const ease=[.18,.8,.23,1];
-  inView('.work,.role,.sec-title,.lab,#contact',node=>{
+  inView('.work,.role,.sec-title,.demo-tabs,#contact',node=>{
     node.classList.add('entered');
     if(reduced.matches)return;
     if(node.matches('.work')){
