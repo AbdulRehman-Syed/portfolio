@@ -21,17 +21,62 @@ article{min-width:0;display:flex;flex-direction:column}article p{margin:8px 0 19
 svg text{font:16px monospace;fill:currentColor}svg .label{font-size:13px;letter-spacing:1.3px}
 #experience p{margin:14px 0 0}#experience h3{margin-top:14px;font-size:24px}#contact h2{margin:12px 0 24px}#contact a{overflow-wrap:anywhere}footer{color:var(--muted);border-top:1px solid var(--line);border-bottom:0}
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:45px}nav,.row{gap:14px}nav{font-size:14px}header{padding:54px 0}section{padding:34px 0 46px}.links{gap:17px}small{font-size:11px}h3{font-size:27px}}
+
+header{display:grid;grid-template-columns:1.06fr 1fr;gap:4%;align-items:center;padding:64px 0 72px}
+header>div{min-width:0}
+h1{font-size:clamp(54px,6.4vw,84px);line-height:.98}
+header p{font-size:clamp(18px,1.62vw,22px)}
+#lab{min-width:0;background:radial-gradient(ellipse at 54% 30%,#223430 0%,#141c1a 65%);border:1px solid #374940;border-radius:24px;padding:20px;position:relative;overflow:hidden}
+#lab small{font:12px monospace;letter-spacing:1px}
+#lab canvas{display:block;width:100%;height:clamp(165px,16vw,224px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#pause{font:12px monospace;color:#d4dfdc;padding:6px}
+#lab form{display:flex;border:1px solid #42504b;background:#0c110f;border-radius:12px;padding:5px}
+#lab input{min-width:0;width:100%;padding:7px 9px;background:none;border:0;font-size:16px}
+#lab form button{background:var(--lime);border-radius:8px;padding:8px 13px;color:#141b14;font-weight:bold;font-size:15px}
+#examples{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+#examples button{border:1px solid #435348;border-radius:40px;padding:5px 11px;color:#c3cdc8;font-size:13px}
+#examples button:hover{border-color:var(--lime);color:var(--lime)}
+#result{font:14px monospace;color:#f0f4ee;display:block;min-height:24px}
+.rank{display:grid;grid-template-columns:100px auto 38px;align-items:center;gap:10px;font:12px monospace;color:#abbab2;margin-top:8px}
+.rank i{background:#32433a;height:4px;border-radius:4px}
+.rank i:before{content:"";background:var(--bar);width:var(--amount);display:block;height:100%;border-radius:4px}
+.rank span:last-child{text-align:right}
+#lab .note{font:12px/1.4 Arial,sans-serif;color:#afbeb5;margin-top:14px}
+@media(max-width:950px){header{grid-template-columns:1fr;gap:36px;padding:48px 0}h1 br{display:none}h1{line-height:1.04}#lab canvas{height:200px}}
+@media(max-width:480px){#lab{padding:14px}#lab .row{gap:4px}#lab canvas{height:155px}#lab input{padding:6px;font-size:16px}#examples{gap:5px}#examples button{padding:5px 8px}h1{font-size:clamp(40px,12vw,55px)}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ @keyframes lift{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ header>div, #lab{animation:lift .7s cubic-bezier(.2,.75,.2,1) backwards}
+ #lab{animation-delay:.12s}
+ article .art,.button{transition:transform .35s}
+ article:hover .art,.button:hover{transform:translateY(-5px)}
+ .rank i:before{transition:width .45s ease}
+}
 </style>
 </head>
 <body>
 <nav aria-label="Main"><a href="#home" class="logo">AS<span>_</span></a><div class="row"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 <main id="home">
-<header>
+<header><div>
 <small>Riyadh, Saudi Arabia &nbsp; / &nbsp; Remote only</small>
-<h1>Abdulrehman Syed<span style="color:var(--lime)">.</span></h1>
-<p>Software developer building web applications and automating everyday workflows with TypeScript and JavaScript.</p>
+<h1>Abdulrehman <br>Syed<span style="color:var(--lime)">.</span></h1>
+<p>I’m a software developer building web applications and machine learning tools that run in your browser.</p>
 <div class="links"><a class="button" href="#projects">Explore my work ↓</a><a href="https://github.com/AbdulRehman-Syed">GitHub ↗</a><a href="mailto:Abdulrehman062000@gmail.com">Email me ↗</a></div>
-</header>
+</div><aside id="lab" aria-label="Try the Apex Dental intent classifier">
+<div class="row"><small>Apex / Intent explorer</small><button id="pause" type="button">Pause motion</button></div>
+<canvas aria-hidden="true"></canvas>
+<form><input aria-label="Sample clinic question" maxlength="160" autocomplete="off" value="Can I park nearby?" required><button>Run ↗</button></form>
+<div id="examples"><button>Parking</button><button>Pricing</button><button>Hours</button><button>Other</button></div>
+<output id="result" aria-live="polite"></output>
+<div class="rank"><span></span><i></i><span></span></div>
+<div class="rank"><span></span><i></i><span></span></div>
+<div class="rank"><span></span><i></i><span></span></div>
+<p class="note">Cosine similarity · Computed on this device. Use fictional questions only. The animation illustrates the selected intent.</p>
+</aside></header>
 <section id="projects">
 <div class="row"><h2>Selected projects</h2><small>Independent work / 01–02</small></div>
 <div class="grid">
@@ -46,10 +91,10 @@ svg text{font:16px monospace;fill:currentColor}svg .label{font-size:13px;letter-
 <rect x="180" y="124" width="278" height="52" rx="10" stroke="#628341" fill="#d5faa1"/><text x="204" y="156">New appointment</text>
 <rect x="180" y="207" width="278" height="56" rx="10" fill="#17251e"/><text x="204" y="241" style="fill:#cbfc7c">✓ Cancellation policy</text>
 </svg>
-<small>JavaScript / Workflow automation</small>
+<small>Applied ML / JavaScript</small>
 <h3>Apex Dental</h3>
-<p>I built an assistant that answers clinic questions and guides visitors through a simulated appointment request. A cancellation takes priority over a booking keyword. Nine automated tests cover routing, validation and state changes.</p>
-<a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">Explore the assistant ↗</a>
+<p>I trained a classifier to recognize seven types of clinic requests. It compares questions with labeled examples, flags uncertain matches and routes booking requests through a separate workflow. Try the model above.</p>
+<a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">See the model and evaluation ↗</a>
 </article>
 <article>
 <svg class="art" viewBox="0 0 500 290" role="img" aria-label="Illustration of a TypeScript snippet and a JSON backup" style="background:#b6b3f8;color:#f0efff">
@@ -73,4 +118,130 @@ svg text{font:16px monospace;fill:currentColor}svg .label{font-size:13px;letter-
 <section id="contact"><small>Available for remote work · UTC+3</small><h2>Get in touch</h2><a href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com ↗</a></section>
 </main>
 <footer>Abdulrehman Syed<div class="row"><a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></footer>
-</body></html>
+<script type="module">
+// Model snapshot from apex-ai-chatbot/js/intent.js, commit 42b76b4.
+// Tiny supervised nearest-neighbor model. All training examples are synthetic.
+// Features mix exact terms with character trigrams for spelling variations.
+const training = {
+  hours: ["opening hours", "close", "closing time", "weekend schedule", "are you open on Friday", "Saturday visits", "last visit before closing", "evening availability", "Sunday hours", "what days do you work"],
+  pricing: ["how much does cleaning cost", "service prices", "whitening price", "implant fees", "pricing", "implants", "cost of braces", "rates for aligners", "how expensive is a checkup", "price list", "what do you charge"],
+  location: ["where are you located", "clinic address", "directions to the clinic", "parking nearby", "find you on a map", "which street", "how do I get there", "closest landmark", "building location"],
+  insurance: ["insurance coverage", "do you take insurance", "direct billing", "is my insurer accepted", "health plan", "network providers", "how to claim", "insured patients", "does my policy cover visits"],
+  cancellation: ["cancel my appointment", "cancellation policy", "reschedule my visit", "change my booking", "move my appointment", "postpone a visit", "refund rules", "can't make it", "switch dates"],
+  booking: ["book an appointment", "schedule a visit", "reserve a slot", "make an appointment", "book a consultation", "set up a visit", "new booking", "see a dentist", "request a slot"],
+  emergency: ["urgent help", "tooth pain", "broken tooth", "dental emergency", "bleeding", "severe toothache", "dental trauma", "emergency care", "swelling"]
+};
+
+const stop = new Set("a an the is are do does to i it you for of in my on can me your how what please at there this have am us which when could would".split(" "));
+function features(text) {
+  const terms = text.toLowerCase().match(/[a-z]+/g) || [];
+  const x = new Map();
+  for (const word of terms) {
+    if (stop.has(word)) continue;
+    x.set(word, 2);
+    const padded = "^" + word + "$";
+    for (let i = 0; i + 3 <= padded.length; i++) x.set("#" + padded.slice(i, i + 3), 1);
+  }
+  return x;
+}
+
+const rows = Object.entries(training).flatMap(([label, samples]) =>
+  samples.map(sample => ({ label, x: features(sample) })));
+const df = new Map();
+for (const { x } of rows) for (const key of x.keys()) df.set(key, (df.get(key) || 0) + 1);
+
+function vector(x) {
+  const result = new Map();
+  for (const [term, weight] of x) {
+    result.set(term, df.has(term) ? weight * Math.log(1 + rows.length / df.get(term)) : weight * 1.5);
+  }
+  const norm = Math.hypot(...result.values());
+  for (const [key, value] of result) result.set(key, value / norm);
+  return result;
+}
+for (const row of rows) row.x = vector(row.x);
+
+export function classify(text) {
+  const q = vector(features(text.slice(0, 400)));
+  const scores = new Map();
+  for (const { label, x } of rows) {
+    let similarity = 0;
+    for (const [key, value] of q) similarity += value * (x.get(key) || 0);
+    scores.set(label, Math.max(scores.get(label) || 0, similarity));
+  }
+  const ranking = [...scores].sort((a,b) => b[1] - a[1]);
+  const [[label, score], [, next]] = ranking;
+  // Similarities aren't probabilities. Reject weak evidence and near ties.
+  const accepted = q.size >= 3 && score >= 0.44 && score - next >= 0.09;
+  return { intent: accepted ? label : "unknown", ranking };
+}
+
+const lab = document.querySelector('#lab');
+const field = lab.querySelector('input');
+const canvas = lab.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const pause = document.querySelector('#pause');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const colors = ['#cbfc7c','#b6b3f8','#62dfce'];
+let running = !reduced.matches, visible = true, frame, time = 0, last = 0, mode = 0;
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = Math.min(2,devicePixelRatio || 1);
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+    canvas.width=Math.round(w*ratio); canvas.height=Math.round(h*ratio);
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  // Project a rotating torus knot onto the canvas with perspective.
+  const angle = time*.28 + mode*.72, c=Math.cos(angle), s=Math.sin(angle);
+  for(let j=0;j<15;j++){
+    ctx.fillStyle=colors[(Math.floor(j/5)+mode)%3];
+    for(let i=0;i<116;i++){
+      const a=i/116*Math.PI*2+time*.13, b=3*a+time*.32;
+      const r=1.53+.66*Math.cos(b)+.032*(j-7);
+      const x=r*Math.cos(2*a), y=r*Math.sin(2*a), z=.82*Math.sin(b)+.031*(j-7);
+      const u=x*c-y*s, v=x*s+y*c;
+      const depth=v*.82+z*.57;
+      const scale=Math.min(w/5.8,h/4.05)*5/(5.35-depth);
+      const size=.95+.36*(depth+2);
+      ctx.globalAlpha=.29+.13*(depth+2);
+      ctx.fillRect(w/2+u*scale,h/2+(v*.57-z*.82)*scale,size,size);
+    }
+  }
+}
+function animate(now){
+  if(last)time+=Math.min(.06,(now-last)/1000);
+  last=now;draw();frame=requestAnimationFrame(animate);
+}
+function sync(){
+  cancelAnimationFrame(frame);last=0;
+  pause.textContent=running?'Pause motion':'Play motion';
+  draw();
+  if(running&&visible&&!document.hidden)frame=requestAnimationFrame(animate);
+}
+function run(){
+  const {intent,ranking}=classify(field.value);
+  mode=Object.keys(training).indexOf(intent)+1;
+  document.querySelector('#result').textContent=intent==='unknown'?'No clear match · try rephrasing':'Matched → '+intent;
+  lab.querySelectorAll('.rank').forEach((row,i)=>{
+    const [name,value]=ranking[i];
+    row.firstElementChild.textContent=name;
+    row.lastElementChild.textContent=value.toFixed(2);
+    row.style.setProperty('--amount',Math.min(100,value*100)+'%');
+    row.style.setProperty('--bar',colors[(i+mode)%3]);
+  });
+  draw();
+}
+lab.querySelector('form').onsubmit=e=>{e.preventDefault();run()};
+lab.querySelectorAll('#examples button').forEach((btn,i)=>btn.onclick=()=>{
+  field.value=['Can I park nearby?','What does cleaning cost?','When are you open?','Tell me a joke'][i];run();
+});
+pause.onclick=()=>{running=!running;sync()};
+reduced.addEventListener('change',()=>{running=!reduced.matches;sync()});
+document.addEventListener('visibilitychange',sync);
+window.addEventListener('resize',draw);
+run();sync();
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(lab);
+}
+</script></body></html>
