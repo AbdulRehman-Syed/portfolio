@@ -7,9 +7,69 @@ function still(){
   controls.hidden=true;
   fallback.hidden=false;
 }
+// Canvas renderer for devices that cannot create a WebGL context.
+// Project sample rings along the same three tracks, painting back to front.
+function particleRenderer(ctx){
+  const tau=Math.PI*2, {sin,cos}=Math;
+  function point(a,shape,time){
+    if(shape===0){
+      const r=1.23+.46*cos(3*a);
+      return [r*sin(2*a),r*cos(2*a),.63*sin(3*a)];
+    }
+    if(shape===1){
+      const r=1.21+.26*sin(5*a);
+      return [r*cos(a),r*sin(a),.68*sin(4*a+time*.55)];
+    }
+    return [1.3*sin(a),1.04*sin(2*a),.65*cos(a)];
+  }
+  const colors=Array.from({length:48},(_,i)=>{
+    const t=i/47;
+    return 'rgb('+[160+50*t,128+124*t,255-140*t].map(Math.round).join(',')+')';
+  });
+  return function render(mode,time,x,y,change){
+    const w=canvas.width,h=canvas.height;
+    const angle=time*.115-.30, ax=y+.28*sin(time*.46)-.21, ay=x+.36*cos(time*.38)+.12;
+    const pitch=cos(ax),roll=sin(ax),yaw=cos(ay),turn=sin(ay),c=cos(angle),s=sin(angle);
+    const scale=w*(mode===2?.218:.194)*(1-change*.13);
+    const layers=Array.from({length:54},()=>[]);
+    const count=w<520?155:230;
+    for(let i=0;i<count;i++){
+      const a=i*tau/count,[px,py,pz]=point(a,mode,time),[qx,qy,qz]=point(a+.001,mode,time);
+      const dx=qx-px,dy=qy-py,dz=qz-pz;
+      const norm=Math.hypot(dx,dy),length=Math.hypot(dx,dy,dz);
+      const radius=(mode===2?.48:.42)+.026*cos(6*a+time*.62);
+      const sideX=dy/norm,sideY=-dx/norm;
+      for(let j=0;j<44;j++){
+        const b=j*tau/44+a*2-.13*time,u=radius*cos(b),v=radius*sin(b);
+        const X=px+u*sideX-v*sideY*dz/length;
+        const Y=py+u*sideY+v*sideX*dz/length;
+        const Z=pz-v*norm/length;
+        const y1=Y*pitch-Z*roll,z1=Y*roll+Z*pitch;
+        const x1=X*yaw-z1*turn,z2=X*turn+z1*yaw;
+        const k=scale/(1-.104*z2);
+        const color=Math.floor(47*Math.pow(.5+.5*sin(3*a-time*.37+.58*cos(b)),3));
+        const depth=Math.min(53,Math.max(0,Math.floor(26+11*z2)));
+        layers[depth].push([w/2+k*(x1*c-y1*s),h/2+k*(x1*s+y1*c),color]);
+      }
+    }
+    ctx.clearRect(0,0,w,h);
+    layers.forEach((layer,i)=>{
+      const size=(1.55+2.6*i/54)*w/665;
+      ctx.globalAlpha=.23+.74*i/54;
+      for(const [a,b,tint] of layer){
+        ctx.fillStyle=colors[tint];
+        ctx.fillRect(a,b,size,size);
+      }
+    });
+  };
+}
+
 function boot(){
   const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
-  if(!gl)return still();
+  const ctx=gl?null:canvas.getContext('2d');
+  if(!gl&&!ctx)return still();
+  let paint;
+  if(gl){
   const vs=`
     precision highp float;
     attribute vec2 uv;
@@ -107,24 +167,27 @@ function boot(){
   gl.enable(gl.DEPTH_TEST);
   const un=name=>gl.getUniformLocation(program,name);
   const T=un('time'),A=un('aspect'),R=un('turn'),S=un('shape'),K=un('shrink');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let playing=!reduced.matches,inView=true,last=0,id=0,clock=0,mode=0;
-  let x=0,y=0,goalX=0,goalY=0,change=0;
-  const buttons=controls.querySelectorAll('.switch button'),play=controls.querySelector('#play');
-  function draw(){
+  paint=(mode,clock,x,y,change)=>{
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(T,clock);gl.uniform1f(A,canvas.width/canvas.height);
     gl.uniform1f(S,mode);gl.uniform2f(R,x,y);gl.uniform1f(K,1.-change*.13);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
   }
+  }else paint=particleRenderer(ctx);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let playing=!reduced.matches,inView=true,last=0,id=0,clock=0,mode=0;
+  let x=0,y=0,goalX=0,goalY=0,change=0;
+  const buttons=controls.querySelectorAll('.switch button'),play=controls.querySelector('#play');
+  function draw(){paint(mode,clock,x,y,change)}
   function size(){
     const d=Math.min(devicePixelRatio||1,1.8,1150/Math.max(1,canvas.clientWidth));
     canvas.width=Math.max(1,Math.round(canvas.clientWidth*d));
     canvas.height=Math.max(1,Math.round(canvas.clientHeight*d));
-    gl.viewport(0,0,canvas.width,canvas.height);draw();
+    if(gl)gl.viewport(0,0,canvas.width,canvas.height);
+    draw();
   }
   function frame(now){
-    if(!last||now-last>30){
+    if(!last||now-last>(gl?30:40)){
       const dt=last?Math.min(.065,(now-last)*.001):0;
       last=now;clock+=dt;
       x+=(goalX-x)*.12;y+=(goalY-y)*.12;
