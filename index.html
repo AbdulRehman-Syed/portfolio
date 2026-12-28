@@ -5,25 +5,177 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abdulrehman Syed — Software Developer | Applied AI &amp; Web Engineering</title>
   <meta name="description" content="Explore Abdulrehman Syed’s work in browser-based machine learning, TypeScript tools and interactive data visualization. Available for remote work from Riyadh.">
-  <meta name="theme-color" content="#0b0b13">
-  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffead5">
+  <link rel="icon" href="./mark.svg?v=horizon" type="image/svg+xml">
   <link rel="preload" href="./fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=horizon">
+  <link rel="preload" as="image" href="art/ridge.webp" fetchpriority="high">
+  <script defer src="vendor/motion.js"></script>
 </head>
 <body id="home">
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-  <a class="brand" href="#home" aria-label="Abdulrehman Syed, home"><img src="mark.svg" width="47" height="39" alt="">Abdulrehman Syed</a>
-  <nav aria-label="Portfolio"><a href="#projects">Work</a><a href="#lab">AI demo</a><a href="#experience">Experience</a></nav>
-  <a class="contactLink" href="#contact">Let’s talk <span class="arrow">↗︎</span></a>
-</header>
+<a class="skip" href="#projects">Skip to content</a>
+<div class="progress"></div>
+<div class="mast">
+  <div class="scene" aria-hidden="true">
+    <img src="art/ridge.webp" alt="" fetchpriority="high">
+    <svg class="sunpath" viewBox="0 0 1902 827">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path id="arc" d="M1184 336a231 231 0 1 1 431 94" pathLength="1"/>
+        <path opacity=".55" d="M1178 315h12m-6-6v12m372-197 8-10m-151-14v10"/>
+      </g>
+      <circle fill="currentColor" r="6" cx="0" cy="0" id="satellite"/>
+    </svg>
+    <canvas id="flock"></canvas>
+  </div>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="Abdulrehman Syed, home"><img src="mark.svg?v=horizon" width="53" height="43" alt=""></a>
+    <nav aria-label="Portfolio"><a href="#projects">Work</a><a href="#lab">AI demo</a><a href="#experience">Experience</a></nav>
+    <a class="contactLink" href="#contact">Let’s talk <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a>
+  </header>
+  <div class="wrap copy" id="opening">
+    <div class="available"><i></i>Available for remote work</div>
+    <h1><span><b>Abdulrehman</b></span> <span><b>Syed<em>.</em></b></span></h1>
+    <p class="headline">Software Developer <span>|</span> Applied AI &amp; Web Engineering</p>
+<div class="buttons"><a class="btn" href="#projects">View projects <span class="arrow">↓</span></a><a href="https://github.com/AbdulRehman-Syed" class="gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 5 1 12l6 7m10-14 6 7-6 7M14 3l-4 18"/></svg>GitHub <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+  </div>
+  <div class="landline wrap"><a href="#projects"><span class="down">↓</span> Scroll to explore</a>
+  <div class="where">Riyadh, SA &nbsp; / &nbsp; <time>UTC+3</time></div>
+  <button id="pause" aria-label="Pause scene"><svg width="18" height="16" viewBox="0 0 18 16" fill="currentColor"><path d="M4 1h3v14H4zm7 0h3v14h-3z"/></svg></button></div>
+</div>
 <main id="main">
-  <section id="intro" class="wrap">
-    <div class="copy">
-      <div class="available"><i></i>Available for remote work</div>
-      <h1>Abdulrehman<br><span>Syed</span><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M50 0V100M0 50H100M14.65 14.65 85.35 85.35M14.65 85.35 85.35 14.65" stroke="currentColor" stroke-width="13"/></svg></h1>
-      <p class="headline">Software Developer <span>|</span> Applied AI &amp; Web Engineering</p>
-      <div class="buttons"><a class="btn" href="#projects">View projects <span class="arrow">↓</span></a><a href="https://github.com/AbdulRehman-Syed" class="gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 5 1 12l6 7m10-14 6 7-6 7M14 3l-4 18"/></svg>GitHub <span class="arrow">↗︎</span></a></div>
+  <section class="wrap" id="projects">
+    <div class="sec-title"><h2>Selected work<em>.</em></h2><span class="label">[ 04 projects ]</span></div>
+    <article class="work">
+      <div class="project-copy">
+        <div class="label"><span>01</span> / &nbsp;Applied AI</div>
+        <h3>Apex Dental</h3>
+        <p>How can a clinic assistant tell a cancellation from a new booking? I built a classifier for seven types of questions and a separate flow for practice bookings.</p>
+        <div class="tags">JavaScript <i></i> Intent classification <i></i> Automated tests</div>
+        <div class="actions"><a class="btn" href="https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon">Live demo <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot" aria-label="Apex Dental code">View code <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+        <details><summary>Engineering notes</summary><p>When the match is uncertain, Apex asks for clarification. Booking steps run separately so a name or a date can’t be mistaken for a new question. I tested the routing with synthetic examples.</p></details>
+      </div>
+      <div class="stage">
+            <a href="https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon" class="preview apex" aria-label="Launch Apex Dental">
+          <div aria-hidden="true" class="mock clinic">
+            <div class="mini-nav"><b><img src="./art/apex.svg" alt="">Apex Dental</b><span>Ask Apex</span></div>
+            <div class="split"><div><small>Riyadh · Concept clinic</small>Good care.<br>Easy <em>smiles.</em><span>Try a booking</span></div><img src="./art/apex.webp" loading="lazy" width="660" height="825" alt="Smiling model for the fictional Apex website"></div>
+          </div>
+          <div class="exchange"><span>Can I park nearby?</span><span>Yes, parking is available.</span></div>
+        </a>
+        <button type="button" class="replay" aria-label="Replay chat"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 0 6 M4 3v6h6"/></svg><span>Replay chat</span></button>
+      </div>
+    </article>
+    <article class="work">
+      <div class="project-copy">
+        <div class="label"><span>02</span> / &nbsp;Developer tools</div>
+        <h3>Fold</h3>
+        <p>I built Fold to take reusable code from a private library to a screen share. Search by code, tag or title, then present the results as slides.</p>
+        <div class="tags">TypeScript <i></i> Vite <i></i> Local storage</div>
+        <div class="actions"><a class="btn" href="https://abdulrehman-syed.github.io/code-snippet-manager/?v=horizon">Live demo <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a href="https://github.com/AbdulRehman-Syed/code-snippet-manager" aria-label="Fold code">View code <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+        <details><summary>Engineering notes</summary><p>The importer checks the structure of a backup before replacing the library. An invalid file leaves the previous snippets intact.</p></details>
+      </div>
+      <div class="stage">
+            <a href="https://abdulrehman-syed.github.io/code-snippet-manager/?v=horizon" class="preview fold" aria-label="Launch Fold">
+          <div aria-hidden="true" class="mock editor">
+            <div class="mini-nav"><b><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#beafff" d="M1 10 20 1v13L1 23zM1 27l19-9v13L1 40z"/><path fill="#8b77fa" d="m23 2 16 9v13l-16-9z"/></svg>Fold</b><span>Presentation</span></div>
+            <div class="editor-body">
+              <div class="file"><i></i><i></i><i></i><small>Python</small></div>
+              <b>Normalize a search query</b>
+              <code><span><em>def</em> <strong>normalize</strong>(query: <em>str</em>) -&gt; <em>str</em>:</span><span>    words = query.<strong>casefold</strong>().<strong>split</strong>()</span><span>    <em>return</em> <mark>" "</mark>.<strong>join</strong>(words)</span></code>
+            </div>
+            <div class="deck"><span>←</span> 01 / 04 <span>→</span><span>Replay</span></div>
+          </div>
+        </a>
+        <button type="button" class="replay" aria-label="Replay code"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 0 6 M4 3v6h6"/></svg><span>Replay code</span></button>
+      </div>
+    </article>
+    <article class="work">
+      <div class="project-copy">
+        <div class="label"><span>03</span> / &nbsp;Data visualization</div>
+        <h3>Ledger</h3>
+        <p>I designed a dashboard where each transaction updates the whole report. Trace a change in cash flow by date or isolate a spending category.</p>
+        <div class="tags">JavaScript <i></i> SVG charts <i></i> CSV export</div>
+        <div class="actions"><a class="btn" href="https://abdulrehman-syed.github.io/personal-finance-dashboard/?v=horizon">Live demo <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a href="https://github.com/AbdulRehman-Syed/personal-finance-dashboard" aria-label="Ledger code">View code <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+        <details><summary>Engineering notes</summary><p>I derive reports from a single transaction history. Changing the date window recalculates all visible totals and redraws the SVG chart.</p></details>
+      </div>
+      <div class="stage">
+            <a href="https://abdulrehman-syed.github.io/personal-finance-dashboard/?v=horizon" class="preview ledger" aria-label="Launch Ledger">
+          <div aria-hidden="true" class="mock balance">
+            <div class="mini-nav"><b><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 31V21L32 3v10zm0-15V6l10-6v10zm18 20V25l13-7v10z"/></svg>Ledger</b><span>＋ Add transaction</span></div>
+            <div class="metrics"><div>Net cash flow<b>$3,339.83</b></div><div>Income<b>$5,665.00</b></div><div>Spending<b>$2,325.17</b></div></div>
+            <div class="graph">Cash flow
+              <svg viewBox="0 0 400 78" aria-hidden="true"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#b6e9bd"/><stop offset="1" stop-color="#f4fff9"/></linearGradient></defs>
+              <path d="M0 72 17 4 32 30 58 36 108 38 157 46 183 28 209 32 235 19 273 26 312 18 334 24 363 7 400 12V78H0Z" fill="url(#shade)"/><path d="M0 72 17 4 32 30 58 36 108 38 157 46 183 28 209 32 235 19 273 26 312 18 334 24 363 7 400 12" stroke-width="2.8" fill="none" stroke="#117658" pathLength="1"/></svg>
+            </div>
+          </div><div class="spark"><div class="mini-ring"></div><div><b>Housing</b><div>53.8% of spending</div></div></div>
+        </a>
+        <button type="button" class="replay" aria-label="Draw chart"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 0 6 M4 3v6h6"/></svg><span>Draw chart</span></button>
+      </div>
+    </article>
+    <article class="work">
+      <div class="project-copy">
+        <div class="label"><span>04</span> / &nbsp;Live data</div>
+        <h3>Daylight</h3>
+        <p>I connected live weather and city search to an illustrated landscape. Scrub through the next 24 hours to see when the temperature drops or rain moves in.</p>
+        <div class="tags">REST APIs <i></i> Geocoding <i></i> Asynchronous JavaScript</div>
+        <div class="actions"><a class="btn" href="https://abdulrehman-syed.github.io/weather-app/?v=horizon">Live demo <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a href="https://github.com/AbdulRehman-Syed/weather-app" aria-label="Daylight code">View code <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+        <details><summary>Engineering notes</summary><p>Each new search cancels pending requests. If the network drops, the last valid forecast stays visible with an explanation.</p></details>
+      </div>
+      <div class="stage">
+            <a href="https://abdulrehman-syed.github.io/weather-app/?v=horizon" class="preview daylight" aria-label="Launch Daylight">
+          <div aria-hidden="true" class="mock sky">
+            <div class="mini-nav"><b>✳︎ Daylight</b><span>Show °F</span></div>
+            <div class="weather"><b>Riyadh, Saudi Arabia</b><strong>24°C</strong><span>Clear</span><i></i><i></i><i></i></div>
+            <div class="forecast"><span></span><div>Now</div><div>18:00</div><div>00:00</div><div>06:00</div><div>12:00</div></div>
+          </div><div class="clouds"><i></i><i></i></div>
+        </a>
+        <button type="button" class="replay" aria-label="Night view" aria-pressed="false"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 0 6 M4 3v6h6"/></svg><span>Night view</span></button>
+      </div>
+    </article>
+  </section>
+  <section id="lab">
+    <div class="wrap">
+      <div class="sec-title"><h2>Inside Apex<em>.</em></h2><span class="label">[ Interactive demo ]</span></div>
+      <div class="lab">
+        <div class="test">
+          <h3>Where does a question go?</h3>
+          <p>Try a question or choose a sample. My classifier compares it with 66 labeled examples and ranks the closest matches.</p>
+          <form><input required aria-label="Sample clinic question" maxlength="160" autocomplete="off" value="Can I park nearby?"><button class="btn">Run <span class="arrow">→</span></button></form>
+          <div class="examples"><button>Parking</button><button>Pricing</button><button>Hours</button><button>Other</button></div>
+          <small>Runs on this device. Use fictional questions only.</small>
+        </div>
+        <div class="model">
+          <span class="label">Cosine similarity</span>
+          <output aria-live="polite">Running classifier…</output>
+          <div class="routing">
+            <svg viewBox="0 0 140 140" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke-width="2">
+                <path d="M14 70 C80 70 58 23 133 23" pathLength="1"/>
+                <path d="M14 70 H133" pathLength="1"/>
+                <path d="M14 70 C80 70 58 117 133 117" pathLength="1"/>
+              </g>
+              <circle cx="14" cy="70" r="8"/><circle cx="133" cy="23" r="4"/><circle cx="133" cy="70" r="4"/><circle cx="133" cy="117" r="4"/>
+            </svg>
+            <div id="ranking"></div>
+          </div>
+          <div class="explain"></div>
+          <a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot#evaluation">See the evaluation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="wrap">
+    <div class="sec-title"><h2>Experience<em>.</em></h2></div>
+    <div class="role"><span class="label">Independent projects</span><h3>Software development</h3><p>I design, test and deploy web apps. My current focus is making machine learning decisions easy to inspect in the browser.</p></div>
+    <div class="role"><span class="label">BOLEMO · 2025–2026</span><h3>Business development</h3><p>I qualified at least 15 prospects a week, managed CRM follow-ups and prepared reports in Excel and Google Sheets.</p></div>
+    <div class="role"><span class="label">Freelance</span><h3>E-commerce operations</h3><p>I verified over 50 product listings against supplier records and checked prices and quantities on email orders.</p></div>
+  </section>
+  <section id="contact" class="wrap">
+    <div>
+      <div class="available"><i></i>Open to remote roles and freelance work</div>
+      <h2>Let’s talk<em>.</em></h2>
+      <a class="email" href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a>
+      <button id="copy">Copy email</button>
     </div>
     <div id="visual">
       <canvas aria-label="Interactive 3D sculpture. Choose a shape using the controls below."></canvas>
@@ -34,93 +186,6 @@
         <div class="switch"><button aria-label="Orbit" aria-pressed="true"></button><button aria-label="Wave" aria-pressed="false"></button><button aria-label="Helix" aria-pressed="false"></button></div>
       </div>
     </div>
-    <div class="where">Riyadh, Saudi Arabia <span class="dot">/</span> <time>UTC+3</time></div>
-  </section>
-  <section id="projects" class="wrap block">
-    <div class="sec-title"><h2>Selected work<span>.</span></h2><span class="label">01 — 04</span></div>
-    <div class="projects">
-      <article>
-        <a href="https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=studio" class="preview apex" aria-label="Launch Apex Dental">
-          <div class="mock clinic">
-            <div class="mini-nav"><b><img src="./art/apex.svg" alt="">Apex Dental</b><span>Ask Apex</span></div>
-            <div class="split"><div><small>Riyadh · Concept clinic</small>Good care.<br>Easy <em>smiles.</em><span>Try a booking</span></div><img src="./art/apex.webp" loading="lazy" width="660" height="825" alt="Smiling model for the fictional Apex website"></div>
-          </div>
-          <span class="launch arrow">↗︎</span>
-        </a>
-        <div class="desc"><h3>Apex Dental</h3><a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot" aria-label="Apex Dental code">View code</a></div>
-        <p>I built a clinic assistant that recognizes seven types of questions and guides visitors through a simulated booking.</p>
-        <div class="tags">JavaScript <i></i> Intent classification <i></i> Automated tests</div>
-      </article>
-      <article>
-        <a href="https://abdulrehman-syed.github.io/code-snippet-manager/?v=fold" class="preview fold" aria-label="Launch Fold">
-          <div class="mock editor">
-            <div class="mini-nav"><b><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#beafff" d="M1 10 20 1v13L1 23zM1 27l19-9v13L1 40z"/><path fill="#8b77fa" d="m23 2 16 9v13l-16-9z"/></svg>Fold</b><span>＋ New snippet</span></div>
-            <div class="editor-body">
-              <div><div>All snippets</div><div>Group records by key</div><div>Retry a request</div><div>Responsive gallery</div></div>
-              <div><small>TypeScript</small><b>Group records by key</b><code><em>function</em> groupBy(rows, key) {<br> &nbsp; <em>const</em> groups = <strong>new</strong> Map()<br> &nbsp; <em>for</em> (const row of rows) {<br> &nbsp; &nbsp; <em>const</em> id = row[key]<br> &nbsp; }</code></div>
-            </div>
-          </div><span class="launch arrow">↗︎</span>
-        </a>
-        <div class="desc"><h3>Fold</h3><a href="https://github.com/AbdulRehman-Syed/code-snippet-manager" aria-label="Fold code">View code</a></div>
-        <p>I designed a local code library with instant search, editable collections and a backup importer that checks files before replacing saved work.</p>
-        <div class="tags">TypeScript <i></i> Vite <i></i> Local storage</div>
-      </article>
-      <article>
-        <a href="https://abdulrehman-syed.github.io/personal-finance-dashboard/?v=ledger" class="preview ledger" aria-label="Launch Ledger">
-          <div class="mock balance">
-            <div class="mini-nav"><b><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 31V21L32 3v10zm0-15V6l10-6v10zm18 20V25l13-7v10z"/></svg>Ledger</b><span>＋ Add transaction</span></div>
-            <div class="metrics"><div>Net cash flow<b>$3,339.83</b></div><div>Income<b>$5,665.00</b></div><div>Spending<b>$2,325.17</b></div></div>
-            <div class="graph">Cash flow
-              <svg viewBox="0 0 400 78" aria-hidden="true"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#b6e9bd"/><stop offset="1" stop-color="#f4fff9"/></linearGradient></defs>
-              <path d="M0 72 17 4 32 30 58 36 108 38 157 46 183 28 209 32 235 19 273 26 312 18 334 24 363 7 400 12V78H0Z" fill="url(#shade)"/><path d="M0 72 17 4 32 30 58 36 108 38 157 46 183 28 209 32 235 19 273 26 312 18 334 24 363 7 400 12" stroke-width="2.8" fill="none" stroke="#117658" pathLength="1"/></svg>
-            </div>
-          </div><span class="launch arrow">↗︎</span>
-        </a>
-        <div class="desc"><h3>Ledger</h3><a href="https://github.com/AbdulRehman-Syed/personal-finance-dashboard" aria-label="Ledger code">View code</a></div>
-        <p>I connected transaction history, budgets and interactive reports so each edit updates spending totals and cash flow together.</p>
-        <div class="tags">JavaScript <i></i> SVG charts <i></i> CSV export</div>
-      </article>
-      <article>
-        <a href="https://abdulrehman-syed.github.io/weather-app/?v=daylight" class="preview daylight" aria-label="Launch Daylight">
-          <div class="mock sky">
-            <div class="mini-nav"><b>✳︎ Daylight</b><span>Show °F</span></div>
-            <div class="weather"><b>Riyadh, Saudi Arabia</b><strong>24°C</strong><span>Clear</span><i></i><i></i><i></i></div>
-          </div><span class="launch arrow">↗︎</span>
-        </a>
-        <div class="desc"><h3>Daylight</h3><a href="https://github.com/AbdulRehman-Syed/weather-app" aria-label="Daylight code">View code</a></div>
-        <p>I built a five-day forecast that distinguishes cities with the same name, cancels outdated requests and adapts to local daylight.</p>
-        <div class="tags">REST APIs <i></i> Geocoding <i></i> Asynchronous JavaScript</div>
-      </article>
-    </div>
-  </section>
-  <section id="lab" class="wrap block">
-    <div class="sec-title"><h2>Inside Apex<span>.</span></h2><span class="label">Interactive demo</span></div>
-    <div class="lab">
-      <div>
-        <h3>What’s the question about?</h3>
-        <p>Try the classifier I built for Apex. It compares your question with 66 labeled examples and shows the closest matches.</p>
-        <form><input required aria-label="Sample clinic question" maxlength="160" autocomplete="off" value="Can I park nearby?"><button class="btn">Run →</button></form>
-        <div class="examples"><button>Parking</button><button>Pricing</button><button>Hours</button><button>Other</button></div>
-        <small>Runs on this device. Use fictional questions only.</small>
-      </div>
-      <div class="model">
-        <div class="label">Top matches · cosine similarity</div>
-        <output aria-live="polite">Running classifier…</output>
-        <div id="ranking"></div>
-        <a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot#evaluation">See the evaluation →</a>
-      </div>
-    </div>
-  </section>
-  <section id="experience" class="wrap block">
-    <div class="sec-title"><h2>Experience<span>.</span></h2></div>
-    <div class="role"><span class="label">Independent projects</span><h3>Software development</h3><p>I build browser-based tools from interface design through testing and deployment. My current focus is applied machine learning.</p></div>
-    <div class="role"><span class="label">BOLEMO · 2025–2026</span><h3>Business development</h3><p>I qualified at least 15 prospects a week, managed CRM follow-ups and prepared reports in Excel and Google Sheets.</p></div>
-    <div class="role"><span class="label">Freelance</span><h3>E-commerce operations</h3><p>I verified over 50 product listings against supplier records and checked prices and quantities on email orders.</p></div>
-  </section>
-  <section id="contact" class="wrap block">
-    <div class="available"><i></i>Open to remote roles and freelance projects</div>
-    <h2>Get in touch<span>.</span></h2>
-    <a class="btn" href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com <span class="arrow">↗︎</span></a>
   </section>
 </main>
 <footer class="wrap">
@@ -129,7 +194,6 @@
   <a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a">LinkedIn</a>
   <a href="#home">Back to top ↑</a>
 </footer>
-<script type="module" src="studio.js"></script>
-<script type="module" src="sculpture.js?v=dual"></script>
-</body>
-</html>
+<script type="module" src="studio.js?v=horizon"></script>
+<script type="module" src="sculpture.js?v=horizon"></script>
+</body></html>

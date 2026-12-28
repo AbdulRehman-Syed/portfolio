@@ -24,7 +24,7 @@ function particleRenderer(ctx){
   }
   const colors=Array.from({length:48},(_,i)=>{
     const t=i/47;
-    return 'rgb('+[160+50*t,128+124*t,255-140*t].map(Math.round).join(',')+')';
+    return 'rgb('+[250,95+132*t,35+145*t].map(Math.round).join(',')+')';
   });
   return function render(mode,time,x,y,change){
     const w=canvas.width,h=canvas.height;
@@ -124,9 +124,9 @@ function boot(){
       float f=pow(1.-clamp(dot(n,v),0.,1.),2.);
       float t=coord.x*6.2831853;
       float flow=sin(3.*t-time*.37+.58*cos(6.2831853*coord.y));
-      vec3 violet=vec3(.56,.39,1.);
-      vec3 ice=vec3(.58,.78,1.);
-      vec3 lime=vec3(.72,1.,.44);
+      vec3 violet=vec3(.93,.24,.075);
+      vec3 ice=vec3(1.,.64,.34);
+      vec3 lime=vec3(1.,.87,.61);
       vec3 tint=mix(violet,ice,.32+.27*cos(2.*t+time*.27));
       tint=mix(tint,lime,smoothstep(.53,.98,flow));
       float key=max(0.,dot(n,normalize(vec3(-.54,.83,.4))));
@@ -135,12 +135,12 @@ function boot(){
       float light=.16+.45*key+.37*strip(q-.41,.18)+.52*strip(q+.55,.039)+.51*strip(g+.6,.065);
       light*=.83+.17*P.z;
       vec3 color=tint*light;
-      color+=vec3(.92,.85,1.)*(.68*strip(q-.67,.0024)+.42*strip(g-.82,.008)+.37*strip(q+.68,.002));
+      color+=vec3(1.,.9,.72)*(.68*strip(q-.67,.0024)+.42*strip(g-.82,.008)+.37*strip(q+.68,.002));
       color=mix(color,tint*1.18,f*.84);
       float line=.5+.5*cos(6.2831853*(34.*coord.y+6.*coord.x)-time*.45);
       color*=.82+.18*smoothstep(.09,.65,line);
       color+=.16*pow(line,7.)*tint;
-      color+=vec3(.68,.91,1.)*pow(f,4.)*.46;
+      color+=vec3(1.,.78,.6)*pow(f,4.)*.46;
       gl_FragColor=vec4(color,1.);
     }`;
   const program=gl.createProgram();
@@ -205,7 +205,7 @@ function boot(){
     else draw();
   }
   const triangle=document.createElement('span');
-  triangle.textContent='▶︎';play.append(triangle);
+  triangle.textContent="";play.append(triangle);
   play.onclick=()=>{playing=!playing;sync()};
   buttons.forEach((btn,i)=>btn.onclick=()=>{
     mode=i;change=playing?1:0;

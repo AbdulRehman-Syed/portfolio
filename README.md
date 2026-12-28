@@ -1,6 +1,6 @@
 # Abdulrehman Syed · Software Developer | Applied AI & Web Engineering
 
-[Visit the portfolio](https://abdulrehman-syed.github.io/portfolio/?v=dual)
+[Visit the portfolio](https://abdulrehman-syed.github.io/portfolio/?v=horizon)
 
 The site is a static build served by GitHub Pages. Run `python3 -m http.server 8000` in this directory and visit http://localhost:8000.
 
@@ -15,4 +15,10 @@ The [WebGL renderer](sculpture.js) builds a parametric mesh and shades it in rea
 
 The [Apex explorer](studio.js) runs the same classifier as [the clinic demo](https://github.com/AbdulRehman-Syed/apex-ai-chatbot/blob/main/js/intent.js). Keep the local copy of intent.js in sync when updating training examples. The interface shows similarity values before booking rules.
 
-The self-hosted fonts are licensed under the SIL Open Font License. See the individual notices in fonts/. The clinic portrait is AI-generated.
+The self-hosted fonts are licensed under the SIL Open Font License. See the individual notices in fonts/. The landscape and clinic portrait are AI-generated.
+
+## Motion and accessibility
+
+The opening scene layers a hand-coded Canvas flock and SVG orbit over a compressed landscape. Pause the scene with its lower-right control. Scroll into a project to reveal the preview, or replay the interaction with its button. Daylight switches between illustrative daytime and nighttime values. For real forecasts, open the project.
+
+The self-hosted [Motion](https://github.com/motiondivision/motion) bundle contains animate, stagger and inView from motion@12.43.0. See [third-party notices](vendor/LICENSE.txt). CSS and native HTML keep project links, notes and content usable without Motion. With reduced motion enabled, the scene and 3D sculpture start paused and the project previews skip their entrances.
