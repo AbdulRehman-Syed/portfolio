@@ -1,336 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdulrehman | Frontend Developer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
-    <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdulrehman Syed — Software Developer</title>
+<meta name="description" content="Software developer based in Riyadh, available for remote work. TypeScript tools, web applications and workflow automation.">
+<style>
+*{box-sizing:border-box}html{background:#101413;color:#f4f5ee;font:17px/1.55 Arial,sans-serif;--lime:#cbfc7c;--muted:#b1bcb6;--line:#34403b}
+body{max-width:1210px;padding:0 5%;margin:auto}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--lime);text-decoration:underline;text-underline-offset:5px}
+nav,footer,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+nav,footer{padding:25px 0;border-bottom:1px solid var(--line);font-size:15px}
+.logo{font:bold 22px monospace;letter-spacing:-1px}.logo span,small,b{color:var(--lime)}small{font:13px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase}
+header{padding:78px 0 70px;position:relative}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,7.5vw,98px);letter-spacing:-.065em;line-height:1.04;margin:20px 0 26px}h2{font-size:clamp(31px,4.2vw,55px);letter-spacing:-.05em;line-height:1.12}h3{font-size:30px;letter-spacing:-.04em}
+p{color:var(--muted);max-width:64ch}header p{font-size:clamp(19px,2.1vw,25px);max-width:47ch;line-height:1.4}
+.links{justify-content:start;margin-top:26px;font-size:16px;font-weight:bold}.button{padding:12px 22px;background:var(--lime);color:#101413;border-radius:7px}.button:hover,.button:focus-visible{background:white;color:#101413}
+section{border-top:1px solid var(--line);padding:48px 0 65px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+article{min-width:0;display:flex;flex-direction:column}article p{margin:8px 0 19px}article a{align-self:start;margin-top:auto;border-bottom:1px solid #7e9487;padding:5px 0}
+.art{width:100%;display:block;border-radius:16px;margin-bottom:24px}
+svg text{font:16px monospace;fill:currentColor}svg .label{font-size:13px;letter-spacing:1.3px}
+#experience p{margin:14px 0 0}#experience h3{margin-top:14px;font-size:24px}#contact h2{margin:12px 0 24px}#contact a{overflow-wrap:anywhere}footer{color:var(--muted);border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:45px}nav,.row{gap:14px}nav{font-size:14px}header{padding:54px 0}section{padding:34px 0 46px}.links{gap:17px}small{font-size:11px}h3{font-size:27px}}
+</style>
 </head>
 <body>
-    <div id="particles-js" aria-hidden="true"></div>
-
-    <header class="glass" role="banner">
-        <div class="container">
-            <nav role="navigation" aria-label="Main navigation">
-                <a href="#hero" class="logo" aria-label="Home">
-                    <div class="logo-icon" aria-hidden="true">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    Abdulrehman
-                </a>
-                <ul class="nav-links" role="menubar">
-                    <li role="none"><a role="menuitem" href="#hero">Home</a></li>
-                    <li role="none"><a role="menuitem" href="#about">About</a></li>
-                    <li role="none"><a role="menuitem" href="#skills">Skills</a></li>
-                    <li role="none"><a role="menuitem" href="#projects">Projects</a></li>
-                    <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
-                    <li role="none">
-                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
-                            <i class="fas fa-moon" aria-hidden="true"></i>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="hero-subtitle animate">Hello, I'm</p>
-                    <h1 class="hero-title gradient-text animate">Abdulrehman</h1>
-                    <p class="hero-description animate">A 24-year-old developer based in Saudi Arabia with a strong focus on frontend technologies. I enjoy building responsive, user-friendly websites and applications. I'm actively working to deepen my understanding of modern web development practices and am eager to contribute to meaningful projects.</p>
-                    <div class="hero-btns animate">
-                        <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                        <a href="#projects" class="btn btn-outline">View Projects</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="floating-shape shape-1" aria-hidden="true"></div>
-                    <div class="floating-shape shape-2" aria-hidden="true"></div>
-                    <div class="hero-image glass card-3d">
-                        <div class="hero-image-placeholder">
-                            <i class="fas fa-laptop-code" aria-hidden="true"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <div class="section-header animate">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Get to know more about my journey and passion for development</p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="animate">Hello! I'm Abdulrehman, a 24-year-old frontend developer from Saudi Arabia.</p>
-                    <p class="animate">My journey in web development is fueled by a genuine passion for crafting intuitive and engaging user experiences. I specialize in building responsive, user-friendly websites and applications using HTML, CSS, and JavaScript.</p>
-                    <p class="animate">I'm constantly exploring modern web development practices to deepen my skills and stay current with industry trends. I'm eager to take on new challenges, contribute effectively to meaningful projects, and continue growing as a developer.</p>
-                    <div class="about-stats">
-                        <div class="stat-item card animate">
-                            <div class="stat-number">2+</div>
-                            <div class="stat-label">Years Learning</div>
-                        </div>
-                        <div class="stat-item card animate">
-                            <div class="stat-number">3-5</div>
-                            <div class="stat-label">Projects Built</div>
-                        </div>
-                         <div class="stat-item card animate">
-                            <div class="stat-number">100+</div>
-                            <div class="stat-label">Hours Coding</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image animate">
-                    <div class="about-icon-container" aria-hidden="true">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills">
-        <div class="container">
-            <div class="section-header animate">
-                <h2 class="section-title">My Skills</h2>
-                <p class="section-subtitle">Technologies and tools I use to bring ideas to life</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-item card card-3d animate">
-                    <div class="circular-progress" data-progress="95">
-                        <svg width="120" height="120" viewBox="0 0 120 120">
-                            <circle class="progress-bg" cx="60" cy="60" r="52"></circle>
-                            <circle class="progress-value" cx="60" cy="60" r="52"></circle>
-                        </svg>
-                        <div class="skill-percent">95%</div>
-                    </div>
-                    <h3 class="skill-name">HTML/CSS</h3>
-                </div>
-                <div class="skill-item card card-3d animate">
-                    <div class="circular-progress" data-progress="90">
-                        <svg width="120" height="120" viewBox="0 0 120 120">
-                            <circle class="progress-bg" cx="60" cy="60" r="52"></circle>
-                            <circle class="progress-value" cx="60" cy="60" r="52"></circle>
-                        </svg>
-                        <div class="skill-percent">90%</div>
-                    </div>
-                    <h3 class="skill-name">JavaScript / TypeScript</h3>
-                </div>
-                <div class="skill-item card card-3d animate">
-                    <div class="circular-progress" data-progress="85">
-                        <svg width="120" height="120" viewBox="0 0 120 120">
-                            <circle class="progress-bg" cx="60" cy="60" r="52"></circle>
-                            <circle class="progress-value" cx="60" cy="60" r="52"></circle>
-                        </svg>
-                        <div class="skill-percent">85%</div>
-                    </div>
-                    <h3 class="skill-name">React</h3>
-                </div>
-                <div class="skill-item card card-3d animate">
-                    <div class="circular-progress" data-progress="80">
-                        <svg width="120" height="120" viewBox="0 0 120 120">
-                            <circle class="progress-bg" cx="60" cy="60" r="52"></circle>
-                            <circle class="progress-value" cx="60" cy="60" r="52"></circle>
-                        </svg>
-                        <div class="skill-percent">80%</div>
-                    </div>
-                    <h3 class="skill-name">UI/UX Design</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience">
-        <div class="container">
-            <div class="section-header animate">
-                <h2 class="section-title">Project Highlights</h2>
-                <p class="section-subtitle">Key projects and learning milestones showcasing my development skills</p>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item animate">
-                    <div class="timeline-content card card-3d">
-                        <div class="timeline-date">2025 — Present</div>
-                        <h3 class="timeline-title">Business Developer — BOLEMO Agency</h3>
-                        <div class="timeline-company">Commission-based role — Outreach, Lead Management</div>
-                        <p class="timeline-description">Responsible for identifying and contacting small-to-medium business (Class B) clients for branding, design and marketing services. I manage lead pipelines in Google Sheets, send outreach messages, follow up with replies, and report weekly to the CEO. Worked on client messaging and pre-sale qualification.</p>
-                        <p class="timeline-description">Agency links: <a href="https://www.bolemoagency.com" target="_blank" rel="noopener noreferrer">bolemoagency.com</a> · <a href="https://www.behance.net/bolemoagency" target="_blank" rel="noopener noreferrer">Behance</a></p>
-                    </div>
-                </div>
-
-                <div class="timeline-item animate">
-                    <div class="timeline-content card card-3d">
-                        <div class="timeline-date">2024</div>
-                        <h3 class="timeline-title">Task Management App</h3>
-                        <div class="timeline-company">Key Technologies: JavaScript, LocalStorage</div>
-                        <p class="timeline-description">Developed a fully functional task manager with drag-and-drop capabilities. Focused on state management, persistent local storage, and creating an intuitive user interface.</p>
-                    </div>
-                </div>
-                <div class="timeline-item animate">
-                    <div class="timeline-content card card-3d">
-                        <div class="timeline-date">2024 - 2025</div>
-                        <h3 class="timeline-title">API Integration & Responsive Design</h3>
-                        <div class="timeline-company">Focus Areas: JavaScript, REST APIs, CSS Flexbox/Grid</div>
-                        <p class="timeline-description">Deepened understanding of asynchronous JavaScript by building projects that fetch and display data from external APIs. Mastered responsive design techniques to ensure websites function flawlessly across all devices.</p>
-                    </div>
-                </div>
-                <div class="timeline-item animate">
-                    <div class="timeline-content card card-3d">
-                        <div class="timeline-date">Ongoing</div>
-                        <h3 class="timeline-title">Exploring React Ecosystem</h3>
-                        <div class="timeline-company">Current Learning Path</div>
-                        <p class="timeline-description">Actively expanding my frontend development skills by learning advanced React concepts, state management libraries, and modern build tools to build more complex applications.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <div class="section-header animate">
-                <h2 class="section-title">My Projects</h2>
-                <p class="section-subtitle">A selection of my recent work and personal projects</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card card card-3d animate">
-                    <div class="project-image">
-                        <img src="./images/project-thumbnails/LiveWeather App.png" alt="Screenshot of the Weather App" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Weather App</h3>
-                        <p>A weather application providing real-time forecasts and conditions based on user location or search.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML</span>
-                            <span class="project-tag">CSS</span>
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">API Integration</span>
-                            <span class="project-tag">Responsive Design</span>
-                        </div>
-                        <a href="https://abdulrehman-syed.github.io/weather-app" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card card card-3d animate">
-                    <div class="project-image">
-                        <img src="./images/project-thumbnails/Task Manager.png" alt="Screenshot of the Task Manager App" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Task Management App</h3>
-                        <p>A productivity application for managing tasks and projects with drag-and-drop functionality and local storage.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML</span>
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">CSS</span>
-                            <span class="project-tag">LocalStorage</span>
-                        </div>
-                        <a href="https://abdulrehman-syed.github.io/task-manager" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card card card-3d animate">
-                    <div class="project-image">
-                        <img src="./images/project-thumbnails/Finai.png" alt="Screenshot of the Financial AI Dashboard" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Financial AI Dashboard</h3>
-                        <p>An intelligent dashboard leveraging AI to analyze financial data, predict trends, and visualize key metrics for informed decision-making.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML</span>
-                            <span class="project-tag">CSS</span>
-                            <span class="project-tag">AI/ML</span>
-                            <span class="project-tag">Data Visualization</span>
-                            <span class="project-tag">JavaScript</span>
-                        </div>
-                        <a href="https://abdulrehman-syed.github.io/personal-finance-dashboard" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Project</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <div class="section-header animate">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Let's discuss how we can work together</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3 class="animate">Let's Connect</h3>
-                    <div class="contact-detail animate">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Email</h4>
-                            <p><a href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-detail animate">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Location</h4>
-                            <p>Saudi Arabia (Remote-ready)</p>
-                        </div>
-                    </div>
-                    <div class="contact-detail animate">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Phone</h4>
-                            <p><a href="tel:+966537985295">+966 53 798 5295</a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form card">
-                    <form id="contactForm" action="https://formspree.io/f/xgvlajyr" method="POST">
-                        <div class="form-group animate">
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group animate">
-                            <input type="email" id="email" name="_replyto" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group animate">
-                            <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-                        </div>
-                        <input type="hidden" name="_subject" value="New message from your portfolio!">
-                        <input type="hidden" name="_next" value="https://AbdulRehman-Syed.github.io/portfolio#contact">
-                        <button type="submit" class="btn btn-primary animate">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="social-links">
-                <a href="https://github.com/AbdulRehman-Syed" class="social-link card" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a" class="social-link card" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://x.com/abdulrehma55998" class="social-link card" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.bolemoagency.com" class="social-link card" aria-label="BOLEMO Agency" target="_blank" rel="noopener noreferrer" title="BOLEMO Agency"><i class="fa-solid fa-briefcase"></i></a>
-                <a href="https://www.behance.net/bolemoagency" class="social-link card" aria-label="BOLEMO Behance" target="_blank" rel="noopener noreferrer" title="BOLEMO Behance"><i class="fa-brands fa-behance"></i></a>
-            </div>
-            <div class="copyright">
-                <p>&copy; <span id="currentYear">2025</span> Abdulrehman. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="js/particles-config.js"></script>
-    <script src="js/main.js"></script>
-</body>
-</html>
+<nav aria-label="Main"><a href="#home" class="logo">AS<span>_</span></a><div class="row"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<main id="home">
+<header>
+<small>Riyadh, Saudi Arabia &nbsp; / &nbsp; Remote only</small>
+<h1>Abdulrehman Syed<span style="color:var(--lime)">.</span></h1>
+<p>Software developer building web applications and automating everyday workflows with TypeScript and JavaScript.</p>
+<div class="links"><a class="button" href="#projects">Explore my work ↓</a><a href="https://github.com/AbdulRehman-Syed">GitHub ↗</a><a href="mailto:Abdulrehman062000@gmail.com">Email me ↗</a></div>
+</header>
+<section id="projects">
+<div class="row"><h2>Selected projects</h2><small>Independent work / 01–02</small></div>
+<div class="grid">
+<article>
+<svg class="art" viewBox="0 0 500 290" role="img" aria-label="A cancellation question routes to the policy instead of a booking" style="background:#cbfc7c;color:#19281a">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#577444" opacity=".4"/></pattern></defs>
+<rect width="500" height="290" fill="url(#dots)"/>
+<rect x="44" y="37" width="330" height="60" rx="14" fill="#fcfff3"/><text x="65" y="73">“Cancel my appointment”</text>
+<path d="M90 97V222Q90 235 103 235H180" fill="none" stroke="#1e3522" stroke-width="3"/>
+<path d="M90 150H180" stroke="#567443" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="90" cy="150" r="7" fill="#15251a"/>
+<rect x="180" y="124" width="278" height="52" rx="10" stroke="#628341" fill="#d5faa1"/><text x="204" y="156">New appointment</text>
+<rect x="180" y="207" width="278" height="56" rx="10" fill="#17251e"/><text x="204" y="241" style="fill:#cbfc7c">✓ Cancellation policy</text>
+</svg>
+<small>JavaScript / Workflow automation</small>
+<h3>Apex Dental</h3>
+<p>I built an assistant that answers clinic questions and guides visitors through a simulated appointment request. A cancellation takes priority over a booking keyword. Nine automated tests cover routing, validation and state changes.</p>
+<a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">Explore the assistant ↗</a>
+</article>
+<article>
+<svg class="art" viewBox="0 0 500 290" role="img" aria-label="Illustration of a TypeScript snippet and a JSON backup" style="background:#b6b3f8;color:#f0efff">
+<g transform="translate(64 38)"><rect x="24" y="23" width="356" height="192" rx="14" fill="#7976c4"/><rect width="356" height="192" rx="14" fill="#202033"/>
+<circle fill="#c0bdfc" cx="26" cy="24" r="5"/><circle fill="#8886be" cx="43" cy="24" r="5"/><text x="74" y="29" class="label">format.ts</text>
+<path d="M0 46H356" stroke="#44445b"/>
+<text x="24" y="85"><tspan style="fill:#c3adff">const </tspan>format = (n: number)</text><text x="44" y="115">=&gt; n.toFixed(2)</text>
+<text x="24" y="165" style="fill:#aaa7ca">#typescript</text>
+<rect x="213" y="148" width="185" height="54" rx="10" fill="#faf9ff"/><text x="233" y="181" style="fill:#25243d">↓ snippets.json</text></g>
+</svg>
+<small style="color:#c5c2ff">TypeScript / Developer tools</small>
+<h3>Code Snippet Manager</h3>
+<p>I built a searchable library for reusable code. Snippets stay in the browser, with JSON backups for moving between devices. The importer checks both collections for invalid records and duplicate IDs before replacing anything.</p>
+<a href="https://github.com/AbdulRehman-Syed/code-snippet-manager">Explore the code ↗</a>
+</article>
+</div></section>
+<section id="experience"><h2>Business experience</h2>
+<div class="grid"><div><small>2025–2026 / BOLEMO Agency</small><h3>Business development</h3><p>I qualified at least 15 prospects a week, managed CRM follow-ups and prepared reports in Excel and Google Sheets.</p></div>
+<div><small>Freelance / E-commerce</small><h3>Catalog operations</h3><p>I checked more than 50 product listings against supplier records and reviewed order quantities and prices before processing email orders.</p></div></div>
+</section>
+<section id="contact"><small>Available for remote work · UTC+3</small><h2>Get in touch</h2><a href="mailto:Abdulrehman062000@gmail.com">Abdulrehman062000@gmail.com ↗</a></section>
+</main>
+<footer>Abdulrehman Syed<div class="row"><a href="https://www.linkedin.com/in/abdul-rehman-syed-a5140b29a">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></footer>
+</body></html>
