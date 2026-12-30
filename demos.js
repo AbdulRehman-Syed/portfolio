@@ -198,3 +198,22 @@ function bindSlider(slider, key, render) {
 }
 bindSlider(purchase, 'expense', renderBalance);
 bindSlider(solar, 'hour', renderSky);
+
+// Show the line-level effect of a changed invoice, using integer SAR examples.
+const signed = n => n > 0 ? '+' + n : String(n).replace('-', '−');
+const invoices = document.querySelectorAll('[data-lc]');
+for (const button of invoices) {
+  button.addEventListener('click', () => {
+    const [qty, price] = button.dataset.lc.split(',').map(Number);
+    for (const other of invoices) other.setAttribute('aria-pressed', String(other === button));
+    byId('lc-total').textContent = String(qty * price);
+    byId('lc-q').textContent = signed(qty - 10);
+    byId('lc-p').textContent = signed(price - 40) + ' SAR';
+    byId('lc-d').textContent = signed(qty * price - 400) + ' SAR';
+    byId('lc-status').textContent = qty !== 10 ? 'Same total. Quantity and unit price differ.' :
+      price === 40 ? 'Quantity and unit price match.' : 'The higher unit price adds SAR 50.';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      byId('lc-total').animate([{opacity:0.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260});
+    }
+  });
+}

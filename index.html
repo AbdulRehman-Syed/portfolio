@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abdulrehman-syed.github.io/portfolio/">
   <meta property="og:title" content="Abdulrehman Syed | Software Developer Portfolio">
-  <meta property="og:description" content="Try four interactive demos and explore the code behind a browser-based classifier, a TypeScript snippet library, a finance dashboard and a weather app.">
+  <meta property="og:description" content="Try five interactive demos, from invoice reconciliation and intent classification to developer tools and live data.">
   <meta property="og:image" content="https://abdulrehman-syed.github.io/portfolio/art/portfolio-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#ffead5">
   <link rel="icon" href="./mark.svg?v=horizon" type="image/svg+xml">
   <link rel="preload" href="./fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?v=lab4">
+  <link rel="stylesheet" href="studio.css?v=work5">
   <link rel="preload" as="image" href="art/ridge.webp" fetchpriority="high">
   <script defer src="vendor/motion.js"></script>
 </head>
@@ -56,10 +56,30 @@
 </div>
 <main id="main">
   <section class="wrap" id="projects">
-    <div class="sec-title"><h2>Selected work<em>.</em></h2><span class="label">[ 04 projects ]</span></div>
+    <div class="sec-title"><h2>Selected work<em>.</em></h2><span class="label">[ 05 projects ]</span></div>
+    <article class="work" id="linecheck">
+      <div class="project-copy">
+        <div class="label"><span>01</span> / &nbsp;Invoice reconciliation</div>
+        <h3>LineCheck</h3>
+        <p>While processing orders, I checked prices and quantities against supplier records. I built LineCheck to catch changes that cancel each other out in the invoice total.</p>
+        <div class="tags">React <i></i> TypeScript <i></i> MiniLM <i></i> ONNX Runtime</div>
+        <div class="actions"><a class="btn" href="https://abdulrehman-syed.github.io/LineCheck/">Open project <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a class="jump" href="#demo-linecheck" aria-label="Try LineCheck here">Try here</a><a href="https://github.com/AbdulRehman-Syed/LineCheck" aria-label="LineCheck code">View code <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></div>
+        <details><summary>Engineering notes</summary><p>Exact product codes take priority. For missing codes, I combined text embeddings with checks for units and model numbers. On 24 new synthetic orders with a valid match, the right item ranked first 16 times and appeared in the first three every time. A reviewer confirms each suggested pair.</p></details>
+      </div>
+      <div class="stage">
+        <a href="https://abdulrehman-syed.github.io/LineCheck/" class="preview lc-art" aria-label="Launch LineCheck">
+         <div class="mock lc-sheet"><div class="lc-row"><b>◩ &nbsp;LineCheck</b><span>Order review</span></div>
+         <div class="lc-copy">Wireless mouse, black</div>
+         <div class="lc-row"><span>Order</span><b>10 × 40.00</b><strong>400 SAR</strong></div>
+         <div class="lc-row"><span>Invoice</span><b>8 × 50.00</b><strong>400 SAR</strong></div>
+         <div class="lc-flag">Quantity and unit price changed</div>
+         </div>
+        </a>
+      </div>
+    </article>
     <article class="work">
       <div class="project-copy">
-        <div class="label"><span>01</span> / &nbsp;Clinic assistant</div>
+        <div class="label"><span>02</span> / &nbsp;Clinic assistant</div>
         <h3>Apex Dental</h3>
         <p>How can a clinic assistant tell a cancellation from a new booking? I built a classifier for seven types of questions and a separate flow for practice bookings.</p>
         <div class="tags">JavaScript <i></i> Intent classification <i></i> Automated tests</div>
@@ -79,7 +99,7 @@
     </article>
     <article class="work">
       <div class="project-copy">
-        <div class="label"><span>02</span> / &nbsp;Developer tools</div>
+        <div class="label"><span>03</span> / &nbsp;Developer tools</div>
         <h3>Fold</h3>
         <p>I built Fold to take reusable code from a private library to a screen share. Search by code, tag or title, then present the results as slides.</p>
         <div class="tags">TypeScript <i></i> Vite <i></i> Local storage</div>
@@ -103,7 +123,7 @@
     </article>
     <article class="work">
       <div class="project-copy">
-        <div class="label"><span>03</span> / &nbsp;Data visualization</div>
+        <div class="label"><span>04</span> / &nbsp;Data visualization</div>
         <h3>Ledger</h3>
         <p>I designed a dashboard where each transaction updates the whole report. Trace a change in cash flow by date or isolate a spending category.</p>
         <div class="tags">JavaScript <i></i> SVG charts <i></i> CSV export</div>
@@ -126,7 +146,7 @@
     </article>
     <article class="work">
       <div class="project-copy">
-        <div class="label"><span>04</span> / &nbsp;Live data</div>
+        <div class="label"><span>05</span> / &nbsp;Live data</div>
         <h3>Daylight</h3>
         <p>I connected live weather and city search to an illustrated landscape. Scrub through the next 24 hours to see when the temperature drops or rain moves in.</p>
         <div class="tags">REST APIs <i></i> Geocoding <i></i> Asynchronous JavaScript</div>
@@ -147,14 +167,32 @@
   </section>
   <section id="lab">
     <div class="wrap">
-      <div class="sec-title"><h2>Interactive demos<em>.</em></h2><span id="demo-count" class="label">[ 01 / 04 ]</span></div>
+      <div class="sec-title"><h2>Interactive demos<em>.</em></h2><span id="demo-count" class="label">[ 01 / 05 ]</span></div>
       <div class="demo-tabs" role="tablist" aria-label="Try a project">
-        <button id="tab-apex" type="button" role="tab" aria-controls="demo-apex" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l5-11a4.4 4.4 0 0 1 8 0l5 11M6 14q6 12 12 0"/></svg>Apex Dental</button>
+        <button id="tab-linecheck" type="button" role="tab" aria-controls="demo-linecheck" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 11h10M4 17h6M13 17l3 3 6-8"/></svg>LineCheck</button>
+        <button id="tab-apex" type="button" role="tab" aria-controls="demo-apex" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l5-11a4.4 4.4 0 0 1 8 0l5 11M6 14q6 12 12 0"/></svg>Apex Dental</button>
         <button id="tab-fold" type="button" role="tab" aria-controls="demo-fold" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Fold</button>
         <button id="tab-ledger" type="button" role="tab" aria-controls="demo-ledger" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M7 15l4-5 4 3 6-8"/></svg>Ledger</button>
         <button id="tab-daylight" type="button" role="tab" aria-controls="demo-daylight" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M2 21h20M5 14a7 7 0 0 1 14 0M12 2v2M2 6l2 2m18-2-2 2"/></svg>Daylight</button>
       </div>
-      <div class="lab" role="tabpanel" id="demo-apex" aria-labelledby="tab-apex">
+      <div class="lab" role="tabpanel" id="demo-linecheck" aria-labelledby="tab-linecheck">
+        <div class="test">
+          <h3>Would you approve this invoice?</h3>
+          <p>You ordered 10 mice at SAR 40 each. Compare three invoices to see when the total hides a change in quantity.</p>
+          <div class="lc-controls"><button type="button" aria-pressed="true" data-lc="8,50">8 × 50</button><button type="button" aria-pressed="false" data-lc="10,40">10 × 40</button><button type="button" aria-pressed="false" data-lc="10,45">10 × 45</button></div>
+          <small>Sample amounts in SAR. Open LineCheck to compare your own CSV files.</small>
+          <a class="full-app" href="https://abdulrehman-syed.github.io/LineCheck/">Open LineCheck →</a>
+        </div>
+        <div class="instrument lc-panel">
+         <div class="instrument-top"><span>Wireless mouse</span><span>MS-101</span></div>
+         <div class="lc-sum">SAR <span id="lc-total">400</span></div>
+         <div class="lc-delta"><span>Quantity</span><b id="lc-q">−2</b></div>
+         <div class="lc-delta"><span>Unit price</span><b id="lc-p">+10 SAR</b></div>
+         <div class="lc-delta"><span>Total difference</span><b id="lc-d">0 SAR</b></div>
+         <div role="status" id="lc-status">Same total. Quantity and unit price differ.</div>
+        </div>
+      </div>
+      <div class="lab" role="tabpanel" id="demo-apex" aria-labelledby="tab-apex" hidden>
         <div class="test">
           <h3>Where does a question go?</h3>
           <p>Ask Apex Dental about parking, fees or opening hours. The classifier compares your question with 66 examples and shows the closest matches.</p>
@@ -291,7 +329,7 @@
   <a href="https://www.linkedin.com/in/abdulrehman-syed-a5140b29a/">LinkedIn</a>
   <a href="#home">Back to top ↑</a>
 </footer>
-<script type="module" src="demos.js"></script>
-<script type="module" src="studio.js?v=lab4"></script>
+<script type="module" src="demos.js?v=work5"></script>
+<script type="module" src="studio.js?v=work5"></script>
 <script type="module" src="sculpture.js?v=horizon"></script>
 </body></html>

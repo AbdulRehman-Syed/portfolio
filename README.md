@@ -4,6 +4,7 @@
 
 The site is a static build served by GitHub Pages. Run `python3 -m http.server 8000` in this directory and visit http://localhost:8000.
 
+- [LineCheck](https://github.com/AbdulRehman-Syed/LineCheck) · Local invoice reconciliation with product matching and manual review.
 - [Apex Dental](https://github.com/AbdulRehman-Syed/Apex-Dental) · A local intent classifier and simulated appointment flow.
 - [Fold](https://github.com/AbdulRehman-Syed/Fold) · TypeScript library with search and backup validation.
 - [Ledger](https://github.com/AbdulRehman-Syed/Ledger) · Interactive cash flow and budget reports.
@@ -11,7 +12,7 @@ The site is a static build served by GitHub Pages. Run `python3 -m http.server 8
 
 ## [Interactive demos](https://abdulrehman-syed.github.io/portfolio/#lab)
 
-Try a question in [Apex Dental](https://abdulrehman-syed.github.io/portfolio/#demo-apex), search the four bundled [Fold snippets](https://abdulrehman-syed.github.io/portfolio/#demo-fold), test an expense in [Ledger](https://abdulrehman-syed.github.io/portfolio/#demo-ledger) or explore an illustrative day in [Daylight](https://abdulrehman-syed.github.io/portfolio/#demo-daylight). Switch projects with the arrow keys, Home or End. The previews run locally and keep their state while you switch tabs. The [demo module](demos.js) uses sample amounts in cents and a fixed hourly temperature series. Open the full Daylight app for a live forecast.
+[Compare invoice lines](https://abdulrehman-syed.github.io/portfolio/#demo-linecheck) using three sample quantities and prices. Try a question in [Apex Dental](https://abdulrehman-syed.github.io/portfolio/#demo-apex), search the four bundled [Fold snippets](https://abdulrehman-syed.github.io/portfolio/#demo-fold), test an expense in [Ledger](https://abdulrehman-syed.github.io/portfolio/#demo-ledger) or explore an illustrative day in [Daylight](https://abdulrehman-syed.github.io/portfolio/#demo-daylight). Switch projects with the arrow keys, Home or End. The previews run locally and keep their state while you switch tabs. The [demo module](demos.js) uses sample amounts in cents and a fixed hourly temperature series. Open the full Daylight app for a live forecast.
 
 ## Implementation
 
